@@ -3,7 +3,7 @@ RPC methods required by retesteth
 
 | [test](#test)       | [debug](#debug)       | [eth](#eth)       | [web3](#web3)       | 
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
-| [test_setChainParams](#test_setChainParams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
+| [test_setchainparams](#test_setChainParams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
 | [test_mineBlocks](#test_mineBlocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
 | [test_getLogHash](#test_getLogHash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
 | [test_rewindToBlock](#test_rewindToBlock) | | [eth_getBalance](#eth_getBalance)      || 
