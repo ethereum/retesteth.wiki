@@ -1,0 +1,72 @@
+# Web RPC Methods
+RPC methods required by retesteth
+
+| [test](#test)       | [debug](#debug)       | [eth](#eth)       | [web3](#web3)       | 
+| :----------------   | :-------------------  | :---------------- | :------------------ | 
+| [test_setChainParams](#test_setChainParams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
+| [test_mineBlocks](#test_mineBlocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
+| [test_getLogHash](#test_getLogHash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
+| [test_rewindToBlock](#test_rewindToBlock) | | [eth_getBalance](#eth_getBalance)      || 
+| [test_modifyTimestamp](#test_modifyTimestamp) | | [eth_getCode](#eth_getCode)       || 
+| [test_importRawBlock](#test_importRawBlock) | | [eth_getTransactionCount](#eth_getTransactionCount) || 
+
+## Test
+
+The `test` API gives you access to several non-standard RPC methods, which will allow you to run ethereum client consensus tests with retesteth agains your client.
+
+### test_setChainParams
+
+The `setChainParams` test method is the main method which would tell the client to init a test chain with the given state of accounts and genesis block config. A genesis block is a block and should have the block fields. A state is a list of accounts with it's storage and balances, nonce and code. No precompiled contracts are explicitly defined in the genesis state *(1 to be discussed).
+
+The params section tells the client which mining method to use. "ProofOfWork" is a regular mining that accepts new block according to the hash calculation rules. The "ForkRules" sets which fork changes should be enabled to use on this chain. *(2 fork names to be discussed). The fork names are (Frontier, Homestead, ... Byzantium).
+
+The method accepts a single argument which is a genesis.json contents. Similar to genesis config files. But the format is yet to be designed and greed to be universal.
+
+Discussion EIP: https://github.com/ethereum/EIPs/issues/1085  
+Specification: https://github.com/ethereum/retesteth/issues/4  
+Schemas: https://github.com/ethereum/tests/pull/469  
+
+| Client  | Method invocation                              |
+|:-------:|------------------------------------------------|
+| RPC     | `{"method": "test_setChainParams", "params": [genesisconfig]}` |
+
+#### Example
+
+```
+Request:
+ {"jsonrpc":"2.0","method":"test_setChainParams","params":[{
+    "sealEngine" : "NoProof",
+    "params" : {
+        "homesteadForkBlock" : "0x00"
+    },
+    "genesis" : {
+        "author" : "0x2adc25665018aa1fe0e6bc666dac8fc2697ff9ba",
+        "difficulty" : "0x20000",
+        "gasLimit" : "0x0f4240",
+        "nonce" : "0x00",
+        "extraData" : "0x00",
+        "timestamp" : "0x00",
+        "mixHash" : "0x00"
+    },
+    "accounts" : {
+        "0x095e7baea6a6c7c4c2dfeb977efac326af552d87" : {
+            "balance" : "0x0de0b6b3a7640000",
+            "code" : "0x6001600101600055",
+            "nonce" : "0x00",
+            "storage" : {
+            }
+        },
+        "0xa94f5374fce5edbc8e2a8697c15331677e6ebf0b" : {
+            "balance" : "0x0de0b6b3a7640000",
+            "code" : "0x",
+            "nonce" : "0x00",
+            "storage" : {
+            }
+        }
+    }
+}],"id":51}
+
+Response:
+ {"id":51,"jsonrpc":"2.0","result":true}
+
+```
