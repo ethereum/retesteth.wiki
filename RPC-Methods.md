@@ -204,10 +204,30 @@ Response:
 
 ### eth_sendRawTransaction
 
-Creates new message call transaction or a contract creation for signed transactions.
+Creates new message call transaction or a contract creation for signed transactions.  
 https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sendrawtransaction
 
 ### eth_getBlockByNumber
 
-Returns information about a block by block number.
+Returns information about a block by block number.  
 https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getblockbynumber
+
+### eth_blockNumber
+
+Returns the number of most recent block.  
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_blocknumber
+
+### eth_getbalance
+
+Returns the balance of the account of given address.  
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getbalance
+
+### eth_getcode
+
+Returns code at a given address.  
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getcode
+
+### eth_gettransactioncount
+
+Returns the number of transactions sent from an address.  
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_gettransactioncount
