@@ -6,7 +6,7 @@ RPC methods required by retesteth
 | [test_setChainParams](#test_setchainparams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
 | [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
 | [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
-| [test_rewindToBlock](#test_rewindToBlock) | | [eth_getBalance](#eth_getBalance)      || 
+| [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getBalance)      || 
 | [test_modifyTimestamp](#test_modifyTimestamp) | | [eth_getCode](#eth_getCode)       || 
 | [test_importRawBlock](#test_importRawBlock) | | [eth_getTransactionCount](#eth_getTransactionCount) || 
 
@@ -118,5 +118,28 @@ Request:
 
 Response:
   {"id":9,"jsonrpc":"2.0","result":"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347"}
+
+```
+
+### test_rewindToBlock
+
+The `rewindToBlock` test method should revert the state of the blockchain to a specific block number.
+Basically cancelling the blocks so there would be no need to reset the chain genesis if we want to apply different transactions on top of the same genesis block.
+
+Specification Discussion: https://github.com/ethereum/retesteth/issues/9
+
+| Client  | Method invocation                              |
+|:-------:|------------------------------------------------|
+| RPC     | `{"jsonrpc":"2.0","method":"test_rewindToBlock","params":[0],"id":50}` |
+
+#### Example
+(the "id" is just json rpc identificator and could take various values)
+
+```
+Request:
+ {"jsonrpc":"2.0","method":"test_rewindToBlock","params":[0],"id":50}
+
+Response:
+ {"id":50,"jsonrpc":"2.0","result":true}
 
 ```
