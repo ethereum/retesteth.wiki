@@ -4,7 +4,7 @@ RPC methods required by retesteth
 | [test](#test)       | [debug](#debug)       | [eth](#eth)       | [web3](#web3)       | 
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
 | [test_setChainParams](#test_setchainparams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
-| [test_mineBlocks](#test_mineBlocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
+| [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
 | [test_getLogHash](#test_getLogHash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
 | [test_rewindToBlock](#test_rewindToBlock) | | [eth_getBalance](#eth_getBalance)      || 
 | [test_modifyTimestamp](#test_modifyTimestamp) | | [eth_getCode](#eth_getCode)       || 
@@ -68,5 +68,30 @@ Request:
 
 Response:
  {"id":51,"jsonrpc":"2.0","result":true}
+
+```
+
+### test_mineBlocks
+
+The `mineBlocks` test method is actually has nothing to do with *mining*. It just tells the client to create a _number of new blocks on top of the existing one, sealing all valid pending transactions into it.
+_number > 0 and must be reasonably not high. (*max value to discuss)
+
+The timestamp distance between blocks is not fixed and is for a client to decide.
+
+Specification Discussion: https://github.com/ethereum/retesteth/issues/8
+
+| Client  | Method invocation                              |
+|:-------:|------------------------------------------------|
+| RPC     | `{"jsonrpc":"2.0","method":"test_mineBlocks","params":[1],"id":5}` |
+
+#### Example
+(the "id" is just json rpc identificator and could take various values)
+
+```
+Request:
+ {"jsonrpc":"2.0","method":"test_mineBlocks","params":[1],"id":5}
+
+Response:
+ {"id":5,"jsonrpc":"2.0","result":true}
 
 ```
