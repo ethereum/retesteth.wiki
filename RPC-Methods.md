@@ -239,6 +239,46 @@ Response:
 
 ```
 
+### debug_storageRangeAt
+
+debug_storageRangeAt(string _blockHashOrNumber, int _txIndex, string _address, string _begin, int _maxResults)
+
+Get the list of storage values starting from _begin and up to _begin + _maxResults at account _address after transaction _txIndex is executed in the block _blockHashOrNumber.
+
+The return is like 
+```
+{
+    "complete" : true,
+    "storage" : { 
+       "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563" : {
+            "key"   : "0x00",
+            "value" : "0x02"
+       }
+    }
+}
+```
+
+`0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563` is trie hash of the state entrie.
+
+Specification Discussion: ???
+
+| Client  | Method invocation                              |
+|:-------:|------------------------------------------------|
+| RPC     | `{"jsonrpc":"2.0","method":"debug_storageRangeAt","params":["1", 1, "095e7baea6a6c7c4c2dfeb977efac326af552d87", "0", 1000],"id":133}` |
+
+#### Example
+(the "id" is just json rpc identificator and could take various values)
+
+```
+Request:
+ {"jsonrpc":"2.0","method":"debug_storageRangeAt","params":["1", 1, "095e7baea6a6c7c4c2dfeb977efac326af552d87", "0", 1000],"id":133} 
+
+Response:
+ {"id":133,"jsonrpc":"2.0","result":{"complete":true,"storage":{"0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563":{"key":"0x00","value":"0x02"}}}}
+ 
+```
+
+
 ## ETH
 
 ### eth_sendRawTransaction
