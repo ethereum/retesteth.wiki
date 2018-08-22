@@ -3,12 +3,12 @@ RPC methods required by retesteth
 
 | [test](#test)       | [debug](#debug)       | [eth](#eth)       | [web3](#web3)       | 
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
-| [test_setChainParams](#test_setchainparams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
-| [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
-| [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
-| [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getBalance)      || 
-| [test_modifyTimestamp](#test_modifytimestamp) | | [eth_getCode](#eth_getCode)       || 
-| [test_importRawBlock](#test_importrawblock) | | [eth_getTransactionCount](#eth_getTransactionCount) || 
+| [test_setChainParams](#test_setchainparams)| [debug_accountRangeAt](#debug_accountrangeat) | [eth_sendRawTransaction](#eth_sendrawtransaction) | [web3_clientVersion](#web3_clientversion)| 
+| [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storagerangeat)| [eth_getBlockByNumber](#eth_getblockbynumber)|| 
+| [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blocknumber) ||
+| [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getbalance)      || 
+| [test_modifyTimestamp](#test_modifytimestamp) | | [eth_getCode](#eth_getcode)       || 
+| [test_importRawBlock](#test_importrawblock) | | [eth_getTransactionCount](#eth_gettransactioncount) || 
 
 ## Test
 
@@ -200,3 +200,14 @@ Response:
  {"id":237,"jsonrpc":"2.0","result":"0xee1a10722d2cb6a7a36c90ec1935ecfd2515cfeca81916c08ed009c31d6410f7"}
 
 ```
+## ETH
+
+### eth_sendRawTransaction
+
+Creates new message call transaction or a contract creation for signed transactions.
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sendrawtransaction
+
+### eth_getBlockByNumber
+
+Returns information about a block by block number.
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getblockbynumber
