@@ -7,8 +7,8 @@ RPC methods required by retesteth
 | [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
 | [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
 | [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getBalance)      || 
-| [test_modifyTimestamp](#test_modifyTimestamp) | | [eth_getCode](#eth_getCode)       || 
-| [test_importRawBlock](#test_importRawBlock) | | [eth_getTransactionCount](#eth_getTransactionCount) || 
+| [test_modifyTimestamp](#test_modifytimestamp) | | [eth_getCode](#eth_getCode)       || 
+| [test_importRawBlock](#test_importrawblock) | | [eth_getTransactionCount](#eth_getTransactionCount) || 
 
 ## Test
 
@@ -141,5 +141,39 @@ Request:
 
 Response:
  {"id":50,"jsonrpc":"2.0","result":true}
+
+```
+
+### test_modifyTimestamp
+
+As some transactions execute `TIMESTAMP` opcode it is needed to set the timestamp of the current block that is being mined with that transaction so that a transaction could calculate the desired TIMESTAMP value; Or for the difficulty formula calculation the timestamp difference between the blocks should be controllable for tests.
+
+The RPC call sequence is following: 
+```
+session.test_modifyTimestamp(a.convert_to<size_t>());
+session.test_addTransaction(tr.transaction.getData().asJson());
+session.test_mineBlocks(1);
+```
+
+First set the timestamp of the current block. Then calculate some transaction with that timestamp. 
+Then finish and calculate the post state hash of a new block.
+
+*This is basically needed to check that TIMESTAMP/DIFFICULTY related tests that has a determined results. But might be not a good solution so far. A disscussion is welcome.
+
+Specification Discussion: https://github.com/ethereum/retesteth/issues/10
+
+| Client  | Method invocation                              |
+|:-------:|------------------------------------------------|
+| RPC     | `{"jsonrpc":"2.0","method":"test_modifyTimestamp","params":[1000],"id":52}` |
+
+#### Example
+(the "id" is just json rpc identificator and could take various values)
+
+```
+Request:
+ {"jsonrpc":"2.0","method":"test_modifyTimestamp","params":[1000],"id":52}
+
+Response:
+ {"id":52,"jsonrpc":"2.0","result":true}
 
 ```
