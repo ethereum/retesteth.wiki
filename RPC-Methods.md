@@ -5,7 +5,7 @@ RPC methods required by retesteth
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
 | [test_setChainParams](#test_setchainparams)| [debug_accountRangeAt](#debug_accountRangeAt) | [eth_sendRawTransaction](#eth_sendRawTransaction) | [web3_clientVersion](#web3_clientVersion)| 
 | [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storageRangeAt)| [eth_getBlockByNumber](#eth_getBlockByNumber)|| 
-| [test_getLogHash](#test_getLogHash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
+| [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blockNumber) ||
 | [test_rewindToBlock](#test_rewindToBlock) | | [eth_getBalance](#eth_getBalance)      || 
 | [test_modifyTimestamp](#test_modifyTimestamp) | | [eth_getCode](#eth_getCode)       || 
 | [test_importRawBlock](#test_importRawBlock) | | [eth_getTransactionCount](#eth_getTransactionCount) || 
@@ -76,6 +76,9 @@ Response:
 The `mineBlocks` test method is actually has nothing to do with *mining*. It just tells the client to create a _number of new blocks on top of the existing one, sealing all valid pending transactions into it.
 _number > 0 and must be reasonably not high. (*max value to discuss)
 
+The method of generating a new block is configured in genesis configuration with test_setChainParams.
+A sealEngine field tells the client how to generate new blocks. (with or without mining or by custom mining rules)
+
 The timestamp distance between blocks is not fixed and is for a client to decide.
 
 Specification Discussion: https://github.com/ethereum/retesteth/issues/8
@@ -93,5 +96,27 @@ Request:
 
 Response:
  {"id":5,"jsonrpc":"2.0","result":true}
+
+```
+### test_getLogHash
+
+The `getLogHash` test method is optional and it is possible to run all the tests without implementing this. 
+The argument here is a transaction hash.It returns pre-calculated log hash of the given _txHash. Hash of `emptyRLPList` is returned if transaction not found.
+
+Specification Discussion: https://github.com/ethereum/retesteth/issues/7
+
+| Client  | Method invocation                              |
+|:-------:|------------------------------------------------|
+| RPC     | `{"jsonrpc":"2.0","method":"test_getLogHash","params":["0x5363f287fccaad86a0ce8d2c5b15b4b917afe6ebac6a87e61884bf18fc7af58a"],"id":9}` |
+
+#### Example
+(the "id" is just json rpc identificator and could take various values)
+
+```
+Request:
+ {"jsonrpc":"2.0","method":"test_getLogHash","params":["0x5363f287fccaad86a0ce8d2c5b15b4b917afe6ebac6a87e61884bf18fc7af58a"],"id":9}
+
+Response:
+  {"id":9,"jsonrpc":"2.0","result":"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347"}
 
 ```
