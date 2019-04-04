@@ -1,4 +1,5 @@
-To build retesteth docker image you use the following docker image instructions:
+To build retesteth docker image you use the following docker image instructions:  
+(tested on Docker version 18.03.1-ce, build 9ee9f40)
 
 **1)** Build the docker image
 https://github.com/ethereum/retesteth/blob/master/Dockerfile
