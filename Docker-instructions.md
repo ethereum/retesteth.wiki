@@ -23,5 +23,6 @@ https://github.com/ethereum/tests
 
 **5)** To run the docker image
 ```
-docker  run  -v "/localpath/to/test/repo:/tests"  <imgaid> -t BlockchainTests -- --testpath /tests
+docker  run  -v "/localpath/to/test/repo:/tests"  <imageid> -t BlockchainTests -- --testpath /tests
 ```
+(to get the recent imageid in docker run `docker images`)
