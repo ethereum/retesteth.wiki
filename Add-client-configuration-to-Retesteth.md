@@ -1,4 +1,4 @@
-# Running tests with retesteth
+# Add client configuration to Retesteth
 
 To run `retesteth` you need to clone official test repo: https://github.com/ethereum/tests
 
