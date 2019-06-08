@@ -9,6 +9,10 @@ https://github.com/ethereum/retesteth
 3) test repo  
 https://github.com/ethereum/tests
 
+4) solidity lllc translator  
+https://github.com/ethereum/solidity  
+move to commit hash `9709dfe0` with correct lllc version
+
 **Steps**:  
 * Implement your EIP on fork of the ethereum geth client or on your own client with retesteth support
 * Follow the requirements steps
@@ -22,7 +26,8 @@ https://github.com/ethereum/tests
 
 **Write a StateTest**:  
 Study the https://github.com/ethereum/tests/blob/develop/src/GeneralStateTestsFiller/stExample/add11Filler.json  
-Create your test by repeating the pattern.
+Create your test by repeating the pattern.  
+Study more complex test which has LLL:   https://github.com/ethereum/tests/blob/develop/src/GeneralStateTestsFiller/stShift/shiftCombinationsFiller.yml
 
 **Commands**:  
 * Put your tests to `stExample` test folder.  
