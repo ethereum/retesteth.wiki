@@ -20,7 +20,7 @@ https://github.com/ethereum/tests
 * Make a PR to the test repo with your tests 
 * Add link to the test to your EIP
 
-**Write a StateTest**
+**Write a StateTest**:  
 Study the https://github.com/ethereum/tests/blob/develop/src/GeneralStateTestsFiller/stExample/add11Filler.json  
 Create your test by repeating the pattern.
 
