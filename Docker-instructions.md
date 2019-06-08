@@ -21,6 +21,11 @@ https://github.com/ethereum/tests
 
 **4)** Put your client executable to the test folder you have just cloned. ```/tests/<yourClientName>```
 
+**4.2)** Or run your client with TCP socket for RPC requests and configure reteseth config for it.  
+https://github.com/ethereum/retesteth/wiki/Add-client-configuration-to-Retesteth  
+Use `--clients "<clientConfigFolderName>"` option to run retesteth using your configuration.  
+Configurations folder: https://github.com/ethereum/tests/tree/develop/Retesteth
+
 **5)** To run the docker image
 ```
 docker  run  -v "/localpath/to/test/repo:/tests"  <imageid> -t BlockchainTests -- --testpath /tests
