@@ -20,6 +20,11 @@ The `setChainParams` test method is the main method which would tell the client 
 
 The params section tells the client which mining method to use. "ProofOfWork" is a regular mining that accepts new block according to the hash calculation rules. The "ForkRules" sets which fork changes should be enabled to use on this chain. *(2 fork names to be discussed). The fork names are (Frontier, Homestead, ... Byzantium).
 
+```
+"sealEngine" : "NoProof"     -   Do not check `nonce` and `mixhash` field in blockHeaders
+"sealEngine" : "NoReward"    -   NoProof + Do not check mining reward (block + uncle headers)
+```
+
 The method accepts a single argument which is a genesis.json contents. Similar to genesis config files. But the format is yet to be designed and greed to be universal.
 
 Discussion EIP: https://github.com/ethereum/EIPs/issues/1085  
