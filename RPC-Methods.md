@@ -3,7 +3,7 @@ RPC methods required by retesteth
 
 | [test](#test)       | [debug](#debug)       | [eth](#eth)       | [web3](#web3)       | 
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
-| [test_setChainParams](#test_setchainparams)| [debug_accountRangeAt](#debug_accountrangeat) | [eth_sendRawTransaction](#eth_sendrawtransaction) | [web3_clientVersion](#web3_clientversion)| 
+| [test_setChainParams](#test_setchainparams)| [debug_accountRange](#debug_accountrange) | [eth_sendRawTransaction](#eth_sendrawtransaction) | [web3_clientVersion](#web3_clientversion)| 
 | [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storagerangeat)| [eth_getBlockByNumber](#eth_getblockbynumber)|| 
 | [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blocknumber) ||
 | [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getbalance)      || 
@@ -202,9 +202,9 @@ Response:
 ```
 ## Debug
 
-### debug_accountRangeAt
+### debug_accountRange
 
-debug_accountRangeAt(string _blockHashOrNumber, int _txIndex, string _addressHash, int _maxResults)
+debug_accountRange(string _blockHashOrNumber, int _txIndex, string _addressHash, int _maxResults)
 
 Get the list of accounts of size _maxResults in the given _blockHashOrNumber after given _txIndex. 
 In response AddressMap contains addressHash - > address starting from given _addressHash.
@@ -225,14 +225,14 @@ Specification Discussion: https://github.com/ethereum/retesteth/issues/18
 
 | Client  | Method invocation                              |
 |:-------:|------------------------------------------------|
-| RPC     | `{"jsonrpc":"2.0","method":"debug_accountRangeAt","params":["0", 0, "0", 1000],"id":240}` |
+| RPC     | `{"jsonrpc":"2.0","method":"debug_accountRange","params":["0", 0, "0", 1000],"id":240}` |
 
 #### Example
 (the "id" is just json rpc identificator and could take various values)
 
 ```
 Request:
- {"jsonrpc":"2.0","method":"debug_accountRangeAt","params":["0", 0, "0", 1000],"id":240} 
+ {"jsonrpc":"2.0","method":"debug_accountRange","params":["0", 0, "0", 1000],"id":240} 
 
 Response:
  {"id":240,"jsonrpc":"2.0","result":{"addressMap":{"03601462093b5945d1676df093446790fd31b20e7b12a2e8e5e09d068109616b":"a94f5374fce5edbc8e2a8697c15331677e6ebf0b","14bc834c8d6eafd0088989ab65ab3beea660a9b9744cc3925047b9bea7a9dff6":"118797674cc60c07ad39a824cecc53c29d803feb","3ed02be1e351ddbcc2bf3ffafc25fb42a533df024b33c85f9805e17b60f7230c":"1000000000000000000000000000000000000001","ee51ea7e15b3ec83d9e87eac953fcb2444be7f09e9b1e6e02a47fe32c5a9163a":"1000000000000000000000000000000000000000","f98fb194b034d67d7b8f43f8fd20dd4527b394e6adca7727fc6aa551de072ea3":"840c2083a4726e89c45df3387770b8fb55677229"},"nextKey":"0000000000000000000000000000000000000000000000000000000000000000"}}
