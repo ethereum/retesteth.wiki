@@ -37,8 +37,11 @@ Study more complex test which has LLL:   https://github.com/ethereum/tests/blob/
  `geth retesteth --rpcport 8545` 
 
 * Generate your test with `retesteth`:  
- `./retesteth -t GeneralStateTests/stExample -- --clients "<yourClientConfigName> --singletest <yourTestName> --singlenet <forkName> -d <trDataIndex> -g <trGasIndex> -v <trValueIndex> --filltests"`  
- You could remove unused selectors (`-d`, `-g`, `-v`, `--singlenet`, `--singletest`)  
+ `./retesteth -t GeneralStateTests/stExample -- --clients "<yourClientConfigName> --singletest <yourTestName> --singlenet <forkName> -d <trDataIndex> -g <trGasIndex> -v <trValueIndex> --filltests --testpath <pathToTheTestRepo>"`  
+   
+** You could remove unused selectors (`-d`, `-g`, `-v`, `--singlenet`, `--singletest`)  
  `<yourClientConfigName>` corresponds to this config names https://github.com/ethereum/tests/tree/develop/Retesteth  
  More about client configs: https://github.com/ethereum/retesteth/wiki/Add-client-configuration-to-Retesteth
+
+** By default `testpath` is read from `ETHEREUM_TEST_PATH` env variable. `--testpath ""` option overrides this.
 
