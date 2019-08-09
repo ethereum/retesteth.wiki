@@ -35,8 +35,16 @@ Fields `socketType` and `socketAddress` take following values:
 "socketAddress" : "127.0.0.1:8545"
 ```
 `tcp` type tells `retesteth` to use already running instance of a client. `retesteth` will run tests on this instance with one thread only and connect to it's tcp socket via address defined by the `socketAddress` field.
-
-*! Notice !  This option is yet in development. Might not work stable! *
+`socketAddress` field could be an array: 
+```
+"socketType" : "tcp",
+"socketAddress" : {
+    "127.0.0.1:8545",
+    "127.0.0.1:8546",
+    "127.0.0.1:8547"
+}
+```
+The other ports will be used to run tests in parallel when `-j <n>` flag is provided.
 
 **3) ipc**
 ```
