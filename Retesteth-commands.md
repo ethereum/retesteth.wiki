@@ -31,3 +31,27 @@ The basic tests suites to run:
 ```
 ./retesteth -t BlockchainTests --
 ```
+
+## Filling the tests
+
+Simply add `--filltests` option after selecting the test suite.
+```
+./retesteth -t GeneralStateTests -- --filltests
+```
+In this mode `retesteth` will ask the post state from the client after transaction execution and write this information as the actual test, replacing the test files in the test folder. The post condition check will also be performed and if the result post state from the client does not match post condition specified in the test source, you will see the error.  
+
+Guide to test generation: https://github.com/ethereum/retesteth/wiki/Creating-a-State-Test-with-retesteth  
+
+## Debugging  
+
+Setting up the log level when running the commands [N:1-6]: 
+```
+--verbosity <N>
+```
+
+When a post state is huge, `retesteth` will put it's hash to the generated hash. This could be disabled by `--fullstate` option. When filling the tests, option `--poststate` will print result post state for debug.
+```
+--fullstate
+--poststate
+```
+
