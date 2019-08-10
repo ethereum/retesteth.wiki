@@ -51,7 +51,6 @@ Setting up the log level when running the commands [N:1-6]:
 
 When a post state is huge, `retesteth` will put it's hash to the generated hash. This could be disabled by `--fullstate` option. When filling the tests, option `--poststate` will print result post state for debug.
 ```
---fullstate
---poststate
+./retesteth -t GeneralStateTests/stExample -- --filltests --fullstate --poststate
 ```
 
