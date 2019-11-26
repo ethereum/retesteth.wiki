@@ -1,3 +1,7 @@
+
+**The client configs no longer stored in the test repo, but deployed by Retesteth itself to the folder `~/.retesteth` inside the docker container**
+
+
 To build retesteth docker image you use the following docker image instructions:  
 (tested on Docker version 18.03.1-ce, build 9ee9f40)
 
@@ -8,7 +12,7 @@ https://github.com/ethereum/retesteth/blob/master/Dockerfile
 https://github.com/ethereum/tests
 
 **3)** Edit config file for the retesteth to start your client
-   https://github.com/ethereum/tests/blob/develop/Retesteth/aleth/aleth.sh  
+   `~/.retesteth/aleth/aleth.sh`  
    Aleth is default client. just change the script line  
  ```
  aleth --test --db-path  --ipcpath  --log-verbosity 5 &
@@ -24,7 +28,7 @@ https://github.com/ethereum/tests
 **4.2)** Or run your client with TCP socket for RPC requests and configure reteseth config for it.  
 https://github.com/ethereum/retesteth/wiki/Add-client-configuration-to-Retesteth  
 Use `--clients "<clientConfigFolderName>"` option to run retesteth using your configuration.  
-Configurations folder: https://github.com/ethereum/tests/tree/develop/Retesteth
+Configurations folder: `~/.retesteth`
 
 **5)** To run the docker image
 ```
