@@ -5,7 +5,7 @@ To run `retesteth` you need to clone official test repo: https://github.com/ethe
 ## Retesteth and your client are both compiled locally 
 If your client is yet not added to `retesteth` configurations go edit the folder
 
-https://github.com/ethereum/tests/tree/develop/Retesteth
+`~/.retesteth`
 
 This folder contains configurations parsed by `retesteth`. 
 A typical configuration looks like `<FolderName>/config`
@@ -82,6 +82,6 @@ See Docker Instructions: https://github.com/ethereum/retesteth/wiki/Docker-instr
 
 ## Default Retesteth Configs
 if you don't specify the `--clients "..."` option, retesteth will read the configs from default folder 
-https://github.com/ethereum/tests/tree/develop/Retesteth/default  
-Take a look at genesis subfolder: https://github.com/ethereum/tests/tree/develop/Retesteth/default/genesis  
+`~/.retesteth/default`  
+Take a look at genesis subfolder: `~/.retesteth/default/genesis`  
 It contains configs that are used to produce genesis configuration when [test_setChainParams](https://github.com/ethereum/retesteth/wiki/RPC-Methods#test_setchainparams) method is performed. If you create this subfolder in your custom client test folder, it will override the default configs, allowing you to create custom `test_setChainParams`. Although it is highly recommend to implement generic genesis standard for `test_setChainParams`.
