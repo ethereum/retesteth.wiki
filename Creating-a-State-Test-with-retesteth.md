@@ -41,7 +41,7 @@ Study more complex test which has LLL:   https://github.com/ethereum/tests/blob/
    
 ** You could remove unused selectors (`-d`, `-g`, `-v`, `--singlenet`, `--singletest`)  
 
-** `<yourClientConfigName>` corresponds to this config names: https://github.com/ethereum/tests/tree/develop/Retesteth  
+** `<yourClientConfigName>` corresponds to this config names: `~/.retesteth/*`  
  More about client configs: https://github.com/ethereum/retesteth/wiki/Add-client-configuration-to-Retesteth
 
 ** By default `testpath` is read from `ETHEREUM_TEST_PATH` env variable. `--testpath ""` option overrides this.
