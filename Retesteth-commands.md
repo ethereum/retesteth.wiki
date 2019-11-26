@@ -11,7 +11,7 @@ This could be overwritten with `--testpath` option:
 
 ## Setting up the test client
 Check default client config:  
-https://github.com/ethereum/tests/tree/develop/Retesteth/default  
+`~/.retesteth/default`  
 And create a config folder for you client.  
 https://github.com/ethereum/retesteth/wiki/Add-client-configuration-to-Retesteth  
 ```
