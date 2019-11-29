@@ -32,6 +32,11 @@ The basic tests suites to run:
 ./retesteth -t BlockchainTests --
 ```
 
+By adding a `--testfile` option you could run a custom test file from any location
+```
+./retesteth  -t GeneralStateTests  -- --testfile /home/wins/Ethereum/tests/GeneralStateTests/stExample/add11.json
+```
+
 ## Filling the tests
 
 Simply add `--filltests` option after selecting the test suite.
