@@ -5,7 +5,7 @@ RPC methods required by retesteth
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
 | [test_setChainParams](#test_setchainparams)| [debug_accountRange](#debug_accountrange) | [eth_sendRawTransaction](#eth_sendrawtransaction) | [web3_clientVersion](#web3_clientversion)| 
 | [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storagerangeat)| [eth_getBlockByNumber](#eth_getblockbynumber)|| 
-| [test_getLogHash](#test_getloghash) (optional)|| [eth_blockNumber](#eth_blocknumber) ||
+| [test_getLogHash](#test_getloghash) (optional)|[debug_traceTransaction](#debug_traceTransaction) (optional)| [eth_blockNumber](#eth_blocknumber) ||
 | [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getbalance)      || 
 | [test_modifyTimestamp](#test_modifytimestamp) | | [eth_getCode](#eth_getcode)       || 
 | [test_importRawBlock](#test_importrawblock) | | [eth_getTransactionCount](#eth_gettransactioncount) || 
@@ -282,6 +282,10 @@ Response:
  {"id":133,"jsonrpc":"2.0","result":{"complete":true,"storage":{"0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563":{"key":"0x00","value":"0x02"}}}}
  
 ```
+
+### debug_traceTransaction
+Output vm steps trace of transaction execution  
+https://github.com/ethereum/go-ethereum/wiki/Management-APIs#debug_tracetransaction
 
 
 ## ETH
