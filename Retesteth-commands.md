@@ -54,6 +54,11 @@ Setting up the log level when running the commands [N:1-6]:
 --verbosity <N>
 ```
 
+Output vm steps in json format for transaction execution
+```
+--vmtrace
+```
+
 When a post state is huge, `retesteth` will put it's hash to the generated test. This could be disabled by `--fullstate` option. When filling the tests, option `--poststate` will print result post state for debug.
 ```
 ./retesteth -t GeneralStateTests/stExample -- --filltests --fullstate --poststate
