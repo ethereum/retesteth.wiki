@@ -9,6 +9,7 @@ RPC methods required by retesteth
 | [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getbalance)      || 
 | [test_modifyTimestamp](#test_modifytimestamp) | | [eth_getCode](#eth_getcode)       || 
 | [test_importRawBlock](#test_importrawblock) | | [eth_getTransactionCount](#eth_gettransactioncount) || 
+| | | [eth_getBlockByHash](#eth_getblockbyhash) | 
 
 ## Test
 
@@ -299,6 +300,11 @@ https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sendrawtransaction
 
 Returns information about a block by block number.  
 https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getblockbynumber
+
+### eth_getBlockByHash
+
+Returns information about a block by block hash.  
+https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_getblockbyhash 
 
 ### eth_blockNumber
 
