@@ -85,3 +85,40 @@ if you don't specify the `--clients "..."` option, retesteth will read the confi
 `~/.retesteth/default`  
 Take a look at genesis subfolder: `~/.retesteth/default/genesis`  
 It contains configs that are used to produce genesis configuration when [test_setChainParams](https://github.com/ethereum/retesteth/wiki/RPC-Methods#test_setchainparams) method is performed. If you create this subfolder in your custom client test folder, it will override the default configs, allowing you to create custom `test_setChainParams`. Although it is highly recommend to implement generic genesis standard for `test_setChainParams`.
+
+### Config file
+The client for retesteth described by the `config` file like this:
+
+    "name" : "Ethereum GO on TCP",
+    "socketType" : "tcp",
+    "socketAddress" : [
+        "127.0.0.1:8545",
+        "127.0.0.1:8546"
+    ],
+    "forks" : [
+        "Frontier",
+        "Homestead",
+        "EIP150",
+        "EIP158",
+        "Byzantium",
+        "Constantinople",
+        "ConstantinopleFix",
+        "Istanbul"
+    ],
+    "additionalForks" : [
+        "FrontierToHomesteadAt5",
+        "HomesteadToEIP150At5",
+        "EIP158ToByzantiumAt5",
+        "HomesteadToDaoAt5",
+        "ByzantiumToConstantinopleFixAt5"
+    ],
+    "exceptions" : {
+        "ExtraDataTooBig" : "extra-data too long"
+    }
+   
+* Where `name` is the client name to be printed n the console.
+* `socetType` is a connection method described above.
+* `socketAddress` can have multiple entires for TCP types. Multiple addresses are used when retesteth is run with  `-j<threadNumber>` multithreaded mode.
+* `forks` define the progression order in which a test case would be generated on. In the test you set `>=Frontier` and it will be decoded using Forks section into `Frontier, Homestead, EIP150... ConstantinopleFix, Istanbul`
+* `additionalForks` section defines all other allowed to run on the client forks.
+* `exceptions` define expecred error string from the client when filling the tests by `retesteth`
