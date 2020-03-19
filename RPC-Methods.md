@@ -5,7 +5,7 @@ RPC methods required by retesteth
 | :----------------   | :-------------------  | :---------------- | :------------------ | 
 | [test_setChainParams](#test_setchainparams)| [debug_accountRange](#debug_accountrange) | [eth_sendRawTransaction](#eth_sendrawtransaction) | [web3_clientVersion](#web3_clientversion)| 
 | [test_mineBlocks](#test_mineblocks)| [debug_storageRangeAt](#debug_storagerangeat)| [eth_getBlockByNumber](#eth_getblockbynumber)|| 
-| [test_getLogHash](#test_getloghash) (optional)|[debug_traceTransaction](#debug_traceTransaction) (optional)| [eth_blockNumber](#eth_blocknumber) ||
+| [test_getLogHash](#test_getloghash) (optional)|[debug_traceTransaction](#debug_traceTransaction) (optional --vmtrace)| [eth_blockNumber](#eth_blocknumber) ||
 | [test_rewindToBlock](#test_rewindtoblock) | | [eth_getBalance](#eth_getbalance)      || 
 | [test_modifyTimestamp](#test_modifytimestamp) | | [eth_getCode](#eth_getcode)       || 
 | [test_importRawBlock](#test_importrawblock) | | [eth_getTransactionCount](#eth_gettransactioncount) || 
