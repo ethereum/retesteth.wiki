@@ -38,6 +38,8 @@ Study more complex test which has LLL:   https://github.com/ethereum/tests/blob/
 
 * Generate your test with `retesteth`:  
  `./retesteth -t GeneralStateTests/stExample -- --clients "<yourClientConfigName>" --singletest <yourTestName> --singlenet <forkName> -d <trDataIndex> -g <trGasIndex> -v <trValueIndex> --filltests --testpath <pathToTheTestRepo>`  
+Example run on default (geth) client:
+`./retesteth -t GeneralStateTests/stExample -- --clients "default" --testpath <pathToTheTestRepo>`
    
 ** You could remove unused selectors (`-d`, `-g`, `-v`, `--singlenet`, `--singletest`)  
 
