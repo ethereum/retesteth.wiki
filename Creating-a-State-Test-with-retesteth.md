@@ -10,8 +10,7 @@ https://github.com/ethereum/retesteth
 https://github.com/ethereum/tests
 
 4) solidity lllc translator  
-https://github.com/ethereum/solidity  
-move to commit hash `8f2595957bfc0f3cd18ca29240dabcd6b2122dfd` with correct lllc version
+https://github.com/winsvega/solidity  
 
 **Steps**:  
 * Implement your EIP on fork of the ethereum geth client or on your own client with retesteth support
