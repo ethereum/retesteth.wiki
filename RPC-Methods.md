@@ -205,6 +205,9 @@ Request:
 Response:
  {"id":237,"jsonrpc":"2.0","result":"0xee1a10722d2cb6a7a36c90ec1935ecfd2515cfeca81916c08ed009c31d6410f7"}
 
+Response:
+ {"id":8,"jsonrpc":"2.0","error":{"code":-1,"message":"block validation failed!"}}}
+
 ```
 ## Debug
 
