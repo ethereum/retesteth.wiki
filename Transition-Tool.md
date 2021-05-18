@@ -2,6 +2,8 @@ For those clients that are unable to implement RPC Methods to connect with retes
 
 The client can implement a state transition tool based on following example inputs/outputs:  
 https://github.com/holiman/go-ethereum/tree/state_t8n_tool/cmd/evm/testdata
+https://ethereum-tests.readthedocs.io/en/latest/t8ntool-ref.html?highlight=t8ntool
+
 
 Here is the geth implementation interface help:
 
