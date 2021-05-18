@@ -1,7 +1,9 @@
 For those clients that are unable to implement RPC Methods to connect with retesteth there is a new state transition generation approach.
 
 The client can implement a state transition tool based on following example inputs/outputs:  
-https://github.com/holiman/go-ethereum/tree/state_t8n_tool/cmd/evm/testdata
+https://github.com/holiman/go-ethereum/tree/state_t8n_tool/cmd/evm/testdata  
+
+Recent t8ntool format
 https://ethereum-tests.readthedocs.io/en/latest/t8ntool-ref.html?highlight=t8ntool
 
 
